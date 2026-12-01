@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>감정의 결 | TEXTURES OF EMOTION — 변다희 개인전</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Serif KR & Inter + Pretendard CDN -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gallery: {
+              white: '#FFFFFF',
+              canvas: '#F8F7F4',
+              ink: '#181818',
+              muted: '#666666',
+              subtle: '#999999',
+              hairline: '#E5E4E0',
+              accent: '#2B2B2B',
+            }
+          },
+          fontFamily: {
+            serif: ['"Noto Serif KR"', 'Georgia', 'serif'],
+            sans: ['"Pretendard"', '"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #181818;
+      font-family: 'Pretendard', 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .museum-frame {
+      box-shadow: 0 18px 40px -15px rgba(24, 24, 24, 0.12), 0 4px 12px -4px rgba(24, 24, 24, 0.06);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+    }
+    .artwork-card:hover .museum-frame {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 48px -14px rgba(24, 24, 24, 0.16), 0 8px 18px -6px rgba(24, 24, 24, 0.08);
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F8F7F4;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D1CFC9;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #999999;
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #ticketPrintable, #ticketPrintable * {
+        visibility: visible;
+      }
+      #ticketPrintable {
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 100%;
+        max-width: 420px;
+        box-shadow: none !important;
+        border: 1px solid #181818 !important;
+      }
+    }
+  </style>
+</head>
+<body class="selection:bg-[#181818] selection:text-white">
+
+  <!-- =========================================================
+       ① 상단 내비게이션 (Sticky Minimal Header)
+  ========================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gallery-hairline">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-16 sm:h-20 flex items-center justify-between">
+      <a href="#top" class="flex items-baseline gap-2.5 group">
+        <span class="font-serif text-lg sm:text-xl font-medium tracking-tight text-gallery-ink">감정의 결</span>
+        <span class="hidden sm:inline-block text-gallery-hairline font-light">|</span>
+        <span class="hidden sm:inline-block text-[11px] tracking-[0.2em] uppercase text-gallery-muted group-hover:text-gallery-ink transition-colors">
+          TEXTURES OF EMOTION
+        </span>
+      </a>
+
+      <nav class="flex items-center gap-4 sm:gap-7">
+        <a href="#about" class="hidden md:inline-block text-xs tracking-[0.14em] uppercase text-gallery-muted hover:text-gallery-ink transition-colors">About</a>
+        <a href="#film" class="hidden md:inline-block text-xs tracking-[0.14em] uppercase text-gallery-muted hover:text-gallery-ink transition-colors">Film</a>
+        <a href="#works" class="hidden md:inline-block text-xs tracking-[0.14em] uppercase text-gallery-muted hover:text-gallery-ink transition-colors">Works</a>
+        <a href="#info" class="hidden md:inline-block text-xs tracking-[0.14em] uppercase text-gallery-muted hover:text-gallery-ink transition-colors">Info</a>
+        <a href="#guestbook" class="hidden lg:inline-block text-xs tracking-[0.14em] uppercase text-gallery-muted hover:text-gallery-ink transition-colors">Guestbook</a>
+        <button
+          type="button"
+          onclick="openMyTicketsModal()"
+          class="hidden sm:inline-flex items-center gap-1.5 text-xs tracking-wide text-gallery-muted hover:text-gallery-ink transition-colors"
+        >
+          <span>내 티켓</span>
+          <span id="savedTicketBadge" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 text-[10px] bg-gallery-canvas border border-gallery-hairline rounded-full text-gallery-ink">0</span>
+        </button>
+        <a href="#reservation" class="inline-flex items-center justify-center px-4 sm:px-5 py-2.5 bg-gallery-ink text-white text-xs tracking-[0.12em] uppercase rounded-sm hover:bg-gallery-accent transition-all">
+          Ticket
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       ② 히어로 섹션 (Hero Section)
+  ========================================================== -->
+  <section id="top" class="border-b border-gallery-hairline bg-gallery-white">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-20 lg:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+        
+        <!-- 좌측 에디토리얼 타이틀 & 전시 정보 -->
+        <div class="lg:col-span-5 space-y-8 fade-up visible">
+          <div class="space-y-3">
+            <div class="inline-flex items-center gap-2.5">
+              <span class="w-6 h-[1px] bg-gallery-ink"></span>
+              <span class="text-[11px] font-medium tracking-[0.24em] uppercase text-gallery-muted">
+                EXHIBITION 2026 · SOLO SHOW
+              </span>
+            </div>
+            <p class="text-xs tracking-[0.18em] uppercase text-gallery-subtle">
+              TEXTURES OF EMOTION · Emotion Material Exhibition
+            </p>
+          </div>
+
+          <div class="space-y-4">
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-[54px] font-normal tracking-tight leading-[1.15] text-gallery-ink">
+              감정의 결
+            </h1>
+            <p class="font-serif text-lg sm:text-xl text-gallery-muted font-light">
+              질감으로 내 감정을 만든다
+            </p>
+          </div>
+
+          <blockquote class="border-l border-gallery-ink pl-4 py-1">
+            <p class="font-serif text-base sm:text-lg text-gallery-ink leading-relaxed">
+              “당신의 감정은 어떤 질감으로 남아 있나요?”
+            </p>
+          </blockquote>
+
+          <!-- 전시 일정 스위처 -->
+          <div class="pt-4 border-t border-gallery-hairline space-y-3.5 text-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] uppercase tracking-[0.16em] text-gallery-subtle">Exhibition Schedule</span>
+              <div class="inline-flex border border-gallery-hairline rounded-sm p-0.5 bg-gallery-canvas text-[11px]">
+                <button
+                  type="button"
+                  id="venueBtnA"
+                  onclick="setVenueOption('A')"
+                  class="px-2.5 py-1 rounded-sm bg-white text-gallery-ink font-medium shadow-xs transition-all"
+                >
+                  본전시 (12월)
+                </button>
+                <button
+                  type="button"
+                  id="venueBtnB"
+                  onclick="setVenueOption('B')"
+                  class="px-2.5 py-1 rounded-sm text-gallery-muted hover:text-gallery-ink transition-all"
+                >
+                  특별전 (3–5월)
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+              <span class="text-xs uppercase tracking-wider text-gallery-subtle">Artist</span>
+              <span class="col-span-2 text-gallery-ink font-medium">변다희 (Dahee Byun)</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <span class="text-xs uppercase tracking-wider text-gallery-subtle">Period</span>
+              <span id="heroPeriodText" class="col-span-2 text-gallery-ink">2026. 12. 01 – 2026. 12. 14</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <span class="text-xs uppercase tracking-wider text-gallery-subtle">Venue</span>
+              <span id="heroVenueText" class="col-span-2 text-gallery-ink">한양여자대학교 갤러리홀</span>
+            </div>
+          </div>
+
+          <div class="pt-2 flex flex-wrap items-center gap-3">
+            <a href="#reservation" class="px-7 py-3.5 bg-gallery-ink text-white text-sm tracking-wide rounded-sm hover:bg-gallery-accent transition-all">
+              전시 예매하기
+            </a>
+            <a href="#works" class="px-6 py-3.5 border border-gallery-hairline text-gallery-ink text-sm tracking-wide rounded-sm hover:border-gallery-ink transition-all">
+              작품 아카이브 (8)
+            </a>
+          </div>
+        </div>
+
+        <!-- 우측 대표작 메인 비주얼 (잘림 없이 원본 비율 전체 노출) -->
+        <div class="lg:col-span-7 fade-up visible">
+          <div class="bg-gallery-canvas p-5 sm:p-8 lg:p-10 border border-gallery-hairline rounded-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <span class="text-[11px] tracking-[0.18em] uppercase text-gallery-subtle">Gallery View · Uncropped Full Frame</span>
+              <div class="flex flex-wrap gap-1.5" id="heroQuickSwitcher">
+                <!-- JS에서 8점 빠른 전환 버튼 렌더링 -->
+              </div>
+            </div>
+
+            <!-- 원본 비율 유지 액자 컨테이너 -->
+            <div class="bg-white p-3 sm:p-4 border border-gallery-hairline museum-frame">
+              <img
+                id="heroMainImg"
+                src="./assets/평온 종이_3.png"
+                alt="변다희, 평온 (Serenity), 2026"
+                class="w-full h-auto max-h-[75vh] object-contain mx-auto block"
+              />
+            </div>
+
+            <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-gallery-muted">
+              <span id="heroCaptionText">Main Visual — 03. 평온 (Serenity), 종이 콜라주, 2026</span>
+              <span class="tracking-widest uppercase text-[11px] text-gallery-subtle">White Cube Archive</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ③ 전시 서문 (Curatorial Statement / About)
+  ========================================================== -->
+  <section id="about" class="py-20 sm:py-28 border-b border-gallery-hairline bg-gallery-canvas/60">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 lg:px-12 fade-up">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12">
+        <div class="md:col-span-4 space-y-2">
+          <span class="text-[11px] tracking-[0.22em] uppercase text-gallery-subtle block">01 / Curatorial Note</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-normal text-gallery-ink">전시 서문</h2>
+          <p class="text-xs text-gallery-muted pt-1">감정의 물성과 촉각적 기록</p>
+        </div>
+
+        <div class="md:col-span-8 space-y-6 font-serif text-base sm:text-[17px] leading-[1.95] text-gallery-ink/90">
+          <p>
+            우리는 저마다 다른 감정을 품고 살아갑니다. 감정은 눈에 보이지 않고 손에 잡히지 않지만, 
+            어느 순간 마음속에 짙은 색과 고유한 결로 남아 우리의 하루를 지탱하거나 흔들어 놓습니다.
+          </p>
+          <p>
+            《감정의 결 (Textures of Emotion)》은 말로 다 표현할 수 없는 여덟 가지 내면의 순간—<strong class="font-medium text-gallery-ink">기쁨, 설렘, 평온, 자유, 분노, 불안, 슬픔, 우울</strong>—을 
+            서로 다른 물성(Material)의 언어로 번역한 전시입니다. 
+            두터운 오일 파스텔의 온기부터 맑게 번지는 수채화의 파동, 겹겹이 쌓인 한지의 고요함, 
+            그리고 날카롭게 찢어지고 얽힌 종이와 실 타래의 긴장까지, 각 감정은 자신만의 재료를 만나 비로소 형태를 얻습니다.
+          </p>
+          <p class="text-gallery-muted text-sm sm:text-base">
+            화이트 큐브 전시장의 고요한 빛 아래 놓인 여덟 개의 결을 마주하며, 지금 당신의 마음에 머물러 있는 감정의 질감을 천천히 어루만져 보시기 바랍니다.
+          </p>
+
+          <div class="pt-6 border-t border-gallery-hairline font-sans grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs">
+            <div class="p-3.5 bg-white border border-gallery-hairline rounded-sm">
+              <span class="text-[10px] uppercase tracking-wider text-gallery-subtle block mb-1">01. Oil Pastel</span>
+              <span class="font-medium text-gallery-ink">기쁨</span>
+              <p class="text-gallery-muted mt-1 text-[11px]">두터운 붓질과 노을빛 온기</p>
+            </div>
+            <div class="p-3.5 bg-white border border-gallery-hairline rounded-sm">
+              <span class="text-[10px] uppercase tracking-wider text-gallery-subtle block mb-1">02. Watercolor</span>
+              <span class="font-medium text-gallery-ink">설렘 · 슬픔</span>
+              <p class="text-gallery-muted mt-1 text-[11px]">투명한 번짐과 수면의 깊이</p>
+            </div>
+            <div class="p-3.5 bg-white border border-gallery-hairline rounded-sm">
+              <span class="text-[10px] uppercase tracking-wider text-gallery-subtle block mb-1">03. Hanji & Paper</span>
+              <span class="font-medium text-gallery-ink">평온 · 자유 · 분노 · 우울</span>
+              <p class="text-gallery-muted mt-1 text-[11px]">겹침과 찢김의 입체적 결</p>
+            </div>
+            <div class="p-3.5 bg-white border border-gallery-hairline rounded-sm col-span-2 sm:col-span-3 flex items-center justify-between">
+              <div>
+                <span class="text-[10px] uppercase tracking-wider text-gallery-subtle block">04. Thread</span>
+                <span class="font-medium text-gallery-ink">불안</span>
+              </div>
+              <p class="text-gallery-muted text-[11px]">어둠 속 얽히고 감기는 가시덤불의 촉각</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ④ 전시장 투어 필름 (Exhibition Film)
+  ========================================================== -->
+  <section id="film" class="py-20 sm:py-28 border-b border-gallery-hairline bg-white">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 fade-up">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-[11px] tracking-[0.22em] uppercase text-gallery-subtle block mb-2">02 / Exhibition Film</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-normal text-gallery-ink">전시장 워크스루 & 도슨트 필름</h2>
+        </div>
+
+        <div class="inline-flex flex-wrap border border-gallery-hairline rounded-sm p-1 bg-gallery-canvas self-start">
+          <button
+            id="tabFilm1"
+            type="button"
+            onclick="switchFilm(1)"
+            class="px-4 py-2 text-xs font-medium tracking-wide rounded-sm bg-white text-gallery-ink shadow-xs transition-all"
+          >
+            Film 01. 전시장 오프닝 & 공간 투어 (00:20)
+          </button>
+          <button
+            id="tabFilm2"
+            type="button"
+            onclick="switchFilm(2)"
+            class="px-4 py-2 text-xs font-medium tracking-wide rounded-sm text-gallery-muted hover:text-gallery-ink transition-all"
+          >
+            Film 02. 감정의 결 도슨트 필름 (00:34)
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch bg-gallery-canvas border border-gallery-hairline p-5 sm:p-8 rounded-sm">
+        <!-- 좌측 실제 비디오 플레이어 -->
+        <div class="lg:col-span-7 flex flex-col justify-between">
+          <div class="w-full bg-[#181818] rounded-sm overflow-hidden border border-gallery-hairline flex items-center justify-center">
+            <video
+              id="exhibitionVideo"
+              class="w-full h-auto max-h-[68vh] object-contain block"
+              controls
+              autoplay
+              loop
+              muted
+              playsinline
+            >
+              <!-- 초기 Film 01 다중 소스 -->
+            </video>
+          </div>
+
+          <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-gallery-muted">
+            <span id="videoFileCaption">assets/제목 없는 동영상_2.mp4 · Running Time 00:20</span>
+            <button
+              type="button"
+              id="muteToggleBtn"
+              onclick="toggleVideoMute()"
+              class="inline-flex items-center gap-1.5 px-3 py-1 bg-white border border-gallery-hairline rounded-sm text-gallery-ink hover:border-gallery-ink transition-colors"
+            >
+              <span id="muteStatusIcon">🔇</span>
+              <span id="muteStatusText">사운드 켜기 (Unmute)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 우측 도슨트 내레이션 스크립트 -->
+        <div class="lg:col-span-5 bg-white border border-gallery-hairline p-6 sm:p-7 rounded-sm flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between border-b border-gallery-hairline pb-3">
+              <span id="filmTag" class="text-[11px] tracking-[0.2em] uppercase text-gallery-subtle">EXHIBITION SKETCH</span>
+              <span id="filmDuration" class="text-xs font-medium text-gallery-ink">00:20</span>
+            </div>
+            <h3 id="filmTitle" class="font-serif text-xl font-normal text-gallery-ink">
+              전시장 오프닝 & 공간 투어
+            </h3>
+            <p id="filmDescription" class="text-sm text-gallery-muted leading-relaxed">
+              전시장 입구 배너 ‘질감으로 내 감정을 만든다’를 시작으로, 오후의 햇살이 스며드는 화이트 큐브 갤러리 내부와 8점의 작품이 조화롭게 배치된 공간의 호흡을 담은 영상입니다.
+            </p>
+            <div class="p-4 bg-gallery-canvas border-l-2 border-gallery-ink space-y-2">
+              <span class="text-[10px] tracking-[0.18em] uppercase text-gallery-subtle block">Narration Transcript</span>
+              <p id="filmNarration" class="font-serif text-sm text-gallery-ink leading-relaxed">
+                “감정은 눈에 보이지 않지만 저마다의 색과 질감으로 마음에 남습니다. 기쁨과 설렘, 평온과 자유, 분노와 불안, 슬픔까지—서로 다른 순간을 작품에 담았습니다. 당신의 마음에는 어떤 질감이 남아 있나요?”
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-gallery-hairline flex items-center justify-between text-xs text-gallery-muted">
+            <span>Narrated & Directed by 변다희</span>
+            <a href="#works" class="text-gallery-ink underline underline-offset-4 hover:text-gallery-muted">수록 작품 8점 보기 →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ⑤ 출품작 아카이브 (8 Works Archive Grid)
+  ========================================================== -->
+  <section id="works" class="py-20 sm:py-28 border-b border-gallery-hairline bg-gallery-white">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 fade-up">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="text-[11px] tracking-[0.22em] uppercase text-gallery-subtle block mb-2">03 / Works Archive</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-normal text-gallery-ink">출품작 아카이브 (8 Works)</h2>
+          <p class="text-xs sm:text-sm text-gallery-muted mt-2">작품을 클릭하시면 고해상도 화이트 큐브 액자 뷰와 큐레이터 해설을 감상하실 수 있습니다.</p>
+        </div>
+
+        <div class="flex flex-wrap gap-2" id="emotionFilterGroup">
+          <button type="button" onclick="filterWorks('ALL')" data-filter="ALL" class="work-filter-btn px-3.5 py-2 text-xs border border-gallery-ink bg-gallery-ink text-white rounded-sm transition-all">
+            전체 (8점)
+          </button>
+          <button type="button" onclick="filterWorks('warm')" data-filter="warm" class="work-filter-btn px-3.5 py-2 text-xs border border-gallery-hairline bg-white text-gallery-muted hover:border-gallery-ink rounded-sm transition-all">
+            따뜻한 결 (2)
+          </button>
+          <button type="button" onclick="filterWorks('calm')" data-filter="calm" class="work-filter-btn px-3.5 py-2 text-xs border border-gallery-hairline bg-white text-gallery-muted hover:border-gallery-ink rounded-sm transition-all">
+            고요·해방의 결 (2)
+          </button>
+          <button type="button" onclick="filterWorks('deep')" data-filter="deep" class="work-filter-btn px-3.5 py-2 text-xs border border-gallery-hairline bg-white text-gallery-muted hover:border-gallery-ink rounded-sm transition-all">
+            깊은 내면의 결 (4)
+          </button>
+        </div>
+      </div>
+
+      <!-- PC 4열 × 2행 / 태블릿 2열 / 모바일 1열 (원본 비율 유지) -->
+      <div id="worksGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-7 gap-y-12 items-start">
+        <!-- JS 렌더링 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ⑥ 관람 안내 및 실시간 가상 예매 (Info & Ticket Reservation)
+  ========================================================== -->
+  <section id="info" class="py-20 sm:py-28 border-b border-gallery-hairline bg-gallery-canvas/70">
+    <div id="reservation" class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 fade-up">
+      <div class="mb-12">
+        <span class="text-[11px] tracking-[0.22em] uppercase text-gallery-subtle block mb-2">04 / Visitor Info & Ticket</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-normal text-gallery-ink">관람 안내 및 사전 예매</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <!-- 좌측 관람 안내 -->
+        <div class="lg:col-span-5 bg-white border border-gallery-hairline p-7 sm:p-9 rounded-sm space-y-7">
+          <div class="space-y-2 border-b border-gallery-hairline pb-5">
+            <h3 class="font-serif text-xl text-gallery-ink">전시 관람 안내</h3>
+            <p class="text-xs text-gallery-muted">쾌적한 화이트 큐브 관람 환경을 위해 회차별 사전 예매제로 운영됩니다.</p>
+          </div>
+
+          <dl class="space-y-5 text-sm">
+            <div class="space-y-1">
+              <dt class="text-[11px] uppercase tracking-[0.16em] text-gallery-subtle">전시 기간 및 장소</dt>
+              <dd class="text-gallery-ink font-medium">2026. 12. 01 (화) – 2026. 12. 14 (월)</dd>
+              <dd class="text-gallery-muted text-xs">한양여자대학교 갤러리홀 (서울 성동구 살곶이로 200)</dd>
+              <dd class="text-gallery-muted text-xs pt-1">※ 특별 아카이브 순회전: 2026. 03. 20 – 05. 31 / 예술의전당 한가람미술관 2관</dd>
+            </div>
+
+            <div class="space-y-1">
+              <dt class="text-[11px] uppercase tracking-[0.16em] text-gallery-subtle">운영 시간</dt>
+              <dd class="text-gallery-ink">화요일 – 일요일 10:00 – 19:00</dd>
+              <dd class="text-gallery-muted text-xs">입장 마감 18:30 · 매주 월요일 정기 휴관</dd>
+            </div>
+
+            <div class="space-y-1">
+              <dt class="text-[11px] uppercase tracking-[0.16em] text-gallery-subtle">관람 요금</dt>
+              <dd class="text-gallery-ink font-medium">전 석 무 료 (온라인 사전 예매 필수)</dd>
+            </div>
+
+            <div class="space-y-1">
+              <dt class="text-[11px] uppercase tracking-[0.16em] text-gallery-subtle">도슨트 프로그램</dt>
+              <dd class="text-gallery-ink">매일 14:00, 16:00 (약 25분 소요)</dd>
+              <dd class="text-gallery-muted text-xs">전시장 내 QR 코드를 통한 오디오·필름 도슨트 상시 제공</dd>
+            </div>
+          </dl>
+
+          <div class="pt-5 border-t border-gallery-hairline space-y-2 text-xs text-gallery-muted leading-relaxed">
+            <p class="font-medium text-gallery-ink">관람 유의사항</p>
+            <ul class="list-disc list-inside space-y-1">
+              <li>한지 및 종이 콜라주 부조 작품의 보호를 위해 눈으로만 감상해 주세요.</li>
+              <li>무음 카메라 촬영은 가능하나 플래시 및 삼각대 사용은 제한됩니다.</li>
+              <li>예매 완료 후 발급되는 디지털 티켓(QR/바코드)을 입구에서 제시해 주세요.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 우측 예매 폼 -->
+        <div class="lg:col-span-7 bg-white border border-gallery-hairline p-7 sm:p-10 rounded-sm">
+          <div class="flex items-center justify-between border-b border-gallery-hairline pb-5 mb-7">
+            <div>
+              <h3 class="font-serif text-xl text-gallery-ink">온라인 전시 예매</h3>
+              <p class="text-xs text-gallery-muted mt-1">관람 일정과 오늘의 감정을 선택하시면 맞춤형 디지털 입장권이 즉시 발급됩니다.</p>
+            </div>
+            <span class="hidden sm:inline-block px-3 py-1 bg-gallery-canvas border border-gallery-hairline text-[11px] text-gallery-ink rounded-sm">
+              FREE ADMISSION
+            </span>
+          </div>
+
+          <form id="reservationForm" onsubmit="handleReservationSubmit(event)" class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="resVenue" class="block text-xs font-medium text-gallery-ink mb-2">전시장 선택</label>
+                <select
+                  id="resVenue"
+                  onchange="syncDateRangeWithVenue()"
+                  class="w-full px-3.5 py-3 text-sm bg-gallery-canvas/50 border border-gallery-hairline rounded-sm focus:outline-none focus:border-gallery-ink transition-colors"
+                >
+                  <option value="한양여자대학교 갤러리홀">한양여자대학교 갤러리홀 (2026.12.01–12.14)</option>
+                  <option value="예술의전당 한가람미술관 2관">예술의전당 한가람미술관 2관 (2026.03.20–05.31)</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="resDate" class="block text-xs font-medium text-gallery-ink mb-2">관람일 선택</label>
+                <input
+                  type="date"
+                  id="resDate"
+                  required
+                  value="2026-12-05"
+                  class="w-full px-3.5 py-3 text-sm bg-gallery-canvas/50 border border-gallery-hairline rounded-sm focus:outline-none focus:border-gallery-ink transition-colors"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-gallery-ink mb-2.5">관람 회차 선택</label>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="sessionButtons">
+                <button type="button" data-session="1회차 (10:30)" onclick="selectSession(this)" class="session-btn active px-3 py-3 text-xs border border-gallery-ink bg-gallery-ink text-white rounded-sm text-center transition-all">
+                  <span class="block font-medium">1회차</span>
+                  <span class="text-[11px] opacity-80">10:30 입장</span>
+                </button>
+                <button type="button" data-session="2회차 (13:00)" onclick="selectSession(this)" class="session-btn px-3 py-3 text-xs border border-gallery-hairline bg-white text-gallery-ink hover:border-gallery-ink rounded-sm text-center transition-all">
+                  <span class="block font-medium">2회차</span>
+                  <span class="text-[11px] text-gallery-muted">13:00 입장</span>
+                </button>
+                <button type="button" data-session="3회차 (15:30)" onclick="selectSession(this)" class="session-btn px-3 py-3 text-xs border border-gallery-hairline bg-white text-gallery-ink hover:border-gallery-ink rounded-sm text-center transition-all">
+                  <span class="block font-medium">3회차</span>
+                  <span class="text-[11px] text-gallery-muted">15:30 입장</span>
+                </button>
+                <button type="button" data-session="4회차 (17:30)" onclick="selectSession(this)" class="session-btn px-3 py-3 text-xs border border-gallery-hairline bg-white text-gallery-ink hover:border-gallery-ink rounded-sm text-center transition-all">
+                  <span class="block font-medium">4회차</span>
+                  <span class="text-[11px] text-gallery-muted">17:30 입장</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-medium text-gallery-ink mb-2">관람 인원 (최대 4매)</label>
+                <div class="flex items-center border border-gallery-hairline rounded-sm bg-gallery-canvas/30 h-[46px]">
+                  <button type="button" onclick="adjustTicketCount(-1)" class="w-11 h-full flex items-center justify-center text-gallery-ink hover:bg-gallery-canvas transition-colors">−</button>
+                  <span id="ticketCountDisplay" class="flex-1 text-center text-sm font-medium">1매</span>
+                  <button type="button" onclick="adjustTicketCount(1)" class="w-11 h-full flex items-center justify-center text-gallery-ink hover:bg-gallery-canvas transition-colors">+</button>
+                </div>
+              </div>
+
+              <div>
+                <label for="resName" class="block text-xs font-medium text-gallery-ink mb-2">예매자 성함</label>
+                <input
+                  type="text"
+                  id="resName"
+                  required
+                  placeholder="홍길동"
+                  class="w-full px-3.5 py-3 text-sm bg-gallery-canvas/50 border border-gallery-hairline rounded-sm focus:outline-none focus:border-gallery-ink transition-colors"
+                />
+              </div>
+
+              <div>
+                <label for="resContact" class="block text-xs font-medium text-gallery-ink mb-2">연락처 또는 이메일</label>
+                <input
+                  type="text"
+                  id="resContact"
+                  required
+                  placeholder="010-0000-0000"
+                  class="w-full px-3.5 py-3 text-sm bg-gallery-canvas/50 border border-gallery-hairline rounded-sm focus:outline-none focus:border-gallery-ink transition-colors"
+                />
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-gallery-hairline">
+              <div class="flex items-center justify-between mb-3">
+                <label class="text-xs font-medium text-gallery-ink">오늘의 감정 선택 (티켓 에디션 반영)</label>
+                <span id="selectedEmotionHint" class="text-xs text-gallery-muted">선택됨: 평온 (종이 콜라주)</span>
+              </div>
+              <div class="grid grid-cols-4 sm:grid-cols-8 gap-2" id="emotionTicketPicker">
+                <!-- JS 렌더링 -->
+              </div>
+            </div>
+
+            <div class="pt-3 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <p class="text-xs text-gallery-muted">
+                예매 즉시 고유 바코드가 포함된 디지털 입장권이 발급됩니다.
+              </p>
+              <button
+                type="submit"
+                class="w-full sm:w-auto px-8 py-3.5 bg-gallery-ink text-white text-sm font-medium tracking-wide rounded-sm hover:bg-gallery-accent transition-all"
+              >
+                디지털 티켓 발급하기
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ⑦ 관람객 방명록 (Visitor Guestbook)
+  ========================================================== -->
+  <section id="guestbook" class="py-20 sm:py-24 bg-white">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 lg:px-12 fade-up">
+      <div class="mb-10">
+        <span class="text-[11px] tracking-[0.22em] uppercase text-gallery-subtle block mb-2">05 / Visitor Guestbook</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-normal text-gallery-ink">전시 감상 방명록</h2>
+        <p class="text-xs sm:text-sm text-gallery-muted mt-1.5">당신의 마음에 가장 깊이 닿은 감정의 결을 한 줄로 남겨주세요.</p>
+      </div>
+
+      <form onsubmit="handleGuestbookSubmit(event)" class="bg-gallery-canvas border border-gallery-hairline p-5 sm:p-6 rounded-sm mb-8 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+          <div class="sm:col-span-3">
+            <input
+              type="text"
+              id="gbName"
+              required
+              maxlength="16"
+              placeholder="관람객 이름 (또는 닉네임)"
+              class="w-full px-3.5 py-2.5 text-sm bg-white border border-gallery-hairline rounded-sm focus:outline-none focus:border-gallery-ink"
+            />
+          </div>
+          <div class="sm:col-span-3">
+            <select
+              id="gbEmotion"
+              class="w-full px-3.5 py-2.5 text-sm bg-white border border-gallery-hairline rounded-sm focus:outline-none focus:border-gallery-ink"
+            >
+              <option value="평온">감정: 평온 (종이 콜라주)</option>
+              <option value="기쁨">감정: 기쁨 (오일 파스텔)</option>
+              <option value="설렘">감정: 설렘 (수채화)</option>
+              <option value="자유">감정: 자유 (한지 콜라주)</option>
+              <option value="분노">감정: 분노 (한지)</option>
+              <option value="불안">감정: 불안 (실 타래)</option>
+              <option value="슬픔">감정: 슬픔 (수채화)</option>
+              <option value="우울">감정: 우울 (종이 콜라주)</option>
+            </select>
+          </div>
+          <div class="sm:col-span-4">
+            <input
+              type="text"
+              id="gbMessage"
+              required
+              maxlength="120"
+              placeholder="전시를 감상한 소감을 한 줄로 남겨주세요."
+              class="w-full px-3.5 py-2.5 text-sm bg-white border border-gallery-hairline rounded-sm focus:outline-none focus:border-gallery-ink"
+            />
+          </div>
+          <div class="sm:col-span-2">
+            <button type="submit" class="w-full h-full py-2.5 bg-gallery-ink text-white text-xs tracking-wider uppercase rounded-sm hover:bg-gallery-accent transition-colors">
+              기록 남기기
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <div id="guestbookList" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- JS 렌더링 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ⑧ 푸터 (Footer)
+  ========================================================== -->
+  <footer class="bg-gallery-canvas border-t border-gallery-hairline py-14 text-xs text-gallery-muted">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="space-y-2">
+        <div class="flex items-baseline gap-2.5">
+          <span class="font-serif text-base text-gallery-ink font-medium">감정의 결</span>
+          <span class="text-[11px] tracking-[0.18em] uppercase text-gallery-subtle">TEXTURES OF EMOTION</span>
+        </div>
+        <p>Artist 변다희 (Dahee Byun) · Solo Exhibition 2026</p>
+      </div>
+      <div class="text-left md:text-right space-y-1 text-[11px] text-gallery-subtle">
+        <p>© 2026 Dahee Byun. All Rights Reserved.</p>
+        <p>White Cube Virtual Exhibition & Archive System</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODAL 1: 작품 상세 아카이브 모달 (Artwork Detail Modal)
+  ========================================================== -->
+  <div id="artworkModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/70 backdrop-blur-xs" onclick="closeArtworkModal(event)">
+    <div class="bg-white border border-gallery-hairline w-full max-w-5xl max-h-[92vh] overflow-y-auto rounded-sm shadow-2xl relative" onclick="event.stopPropagation()">
+      <button
+        type="button"
+        onclick="closeArtworkModal()"
+        aria-label="닫기"
+        class="sticky top-4 float-right mr-4 mt-4 z-20 w-9 h-9 flex items-center justify-center bg-white/95 border border-gallery-hairline text-gallery-ink hover:bg-gallery-ink hover:text-white rounded-sm transition-colors"
+      >
+        ✕
+      </button>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 clear-both">
+        <!-- 좌측: 잘림 없는 원본 비율 고해상도 액자 뷰 -->
+        <div class="lg:col-span-7 bg-gallery-canvas p-5 sm:p-8 flex items-center justify-center border-b lg:border-b-0 lg:border-r border-gallery-hairline">
+          <div class="w-full bg-white p-3 sm:p-4 border border-gallery-hairline museum-frame">
+            <img
+              id="modalWorkImg"
+              src=""
+              alt=""
+              class="w-full h-auto max-h-[75vh] object-contain mx-auto block"
+            />
+          </div>
+        </div>
+
+        <!-- 우측: 작품 메타데이터 & 큐레이터 노트 -->
+        <div class="lg:col-span-5 p-6 sm:p-9 flex flex-col justify-between space-y-8">
+          <div class="space-y-5">
+            <div class="flex items-center gap-2.5">
+              <span id="modalWorkNo" class="text-[11px] tracking-[0.22em] uppercase text-gallery-subtle">NO. 01</span>
+              <span class="w-4 h-[1px] bg-gallery-hairline"></span>
+              <span class="inline-flex items-center gap-1.5 text-xs text-gallery-muted">
+                <span id="modalColorDot" class="w-2.5 h-2.5 rounded-full"></span>
+                <span id="modalEmotionEn">JOY</span>
+              </span>
+            </div>
+
+            <div>
+              <h3 id="modalWorkTitle" class="font-serif text-2xl sm:text-3xl text-gallery-ink font-normal">기쁨 (Joy)</h3>
+              <p class="text-xs text-gallery-muted mt-1">변다희 (Dahee Byun), 2026</p>
+            </div>
+
+            <div class="border-y border-gallery-hairline py-4 space-y-2.5 text-xs">
+              <div class="flex justify-between">
+                <span class="text-gallery-subtle uppercase tracking-wider">Medium</span>
+                <span id="modalWorkMedium" class="text-gallery-ink font-medium">오일 파스텔 (Oil Pastel)</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-gallery-subtle uppercase tracking-wider">Dimensions</span>
+                <span id="modalWorkDimensions" class="text-gallery-ink">162.2 × 130.3 cm</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-gallery-subtle uppercase tracking-wider">Year</span>
+                <span class="text-gallery-ink">2026</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-gallery-subtle uppercase tracking-wider">Texture Note</span>
+                <span id="modalWorkTexture" class="text-gallery-ink">두터운 임파스토 터치</span>
+              </div>
+            </div>
+
+            <div class="space-y-2.5">
+              <span class="text-[10px] tracking-[0.2em] uppercase text-gallery-subtle block">Curator's Note</span>
+              <p id="modalWorkDescription" class="font-serif text-sm sm:text-[15px] leading-[1.85] text-gallery-ink/90"></p>
+            </div>
+          </div>
+
+          <div class="pt-5 border-t border-gallery-hairline flex items-center justify-between gap-3">
+            <button type="button" onclick="navigateModalWork(-1)" class="flex-1 py-2.5 px-3 border border-gallery-hairline text-xs text-gallery-ink hover:border-gallery-ink rounded-sm transition-colors">
+              ← 이전 작품
+            </button>
+            <button type="button" onclick="navigateModalWork(1)" class="flex-1 py-2.5 px-3 border border-gallery-hairline text-xs text-gallery-ink hover:border-gallery-ink rounded-sm transition-colors">
+              다음 작품 →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: 디지털 모바일 입장권 발급 모달 (Digital E-Ticket)
+  ========================================================== -->
+  <div id="ticketModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-xs" onclick="closeTicketModal(event)">
+    <div class="bg-white border border-gallery-hairline w-full max-w-md rounded-sm shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
+      <div class="px-6 py-3.5 bg-gallery-ink text-white flex items-center justify-between">
+        <span class="text-xs tracking-[0.16em] uppercase">E-Ticket Issued · 예매 완료</span>
+        <button type="button" onclick="closeTicketModal()" class="text-white/80 hover:text-white text-sm">✕</button>
+      </div>
+
+      <div id="ticketPrintable" class="p-6 sm:p-8 bg-white space-y-6">
+        <div class="flex items-start justify-between border-b border-gallery-hairline pb-4">
+          <div>
+            <span class="text-[10px] tracking-[0.22em] uppercase text-gallery-subtle block">EXHIBITION 2026</span>
+            <h3 class="font-serif text-2xl text-gallery-ink mt-0.5">감정의 결</h3>
+            <p class="text-[11px] tracking-[0.14em] uppercase text-gallery-muted">TEXTURES OF EMOTION</p>
+          </div>
+          <div id="ticketEmotionBadge" class="px-3 py-1.5 rounded-sm text-xs font-medium border">
+            평온 · Serenity
+          </div>
+        </div>
+
+        <div id="ticketColorBanner" class="h-3 w-full rounded-xs"></div>
+
+        <div class="grid grid-cols-2 gap-y-4 gap-x-4 text-xs">
+          <div>
+            <span class="text-[10px] uppercase tracking-wider text-gallery-subtle block">Booking No.</span>
+            <span id="ticketBookingId" class="font-mono text-sm font-semibold text-gallery-ink">EM-2026-8492</span>
+          </div>
+          <div>
+            <span class="text-[10px] uppercase tracking-wider text-gallery-subtle block">Visitor</span>
+            <span id="ticketVisitorName" class="text-sm font-medium text-gallery-ink">홍길동 (1매)</span>
+          </div>
+          <div class="col-span-2">
+            <span class="text-[10px] uppercase tracking-wider text-gallery-subtle block">Venue</span>
+            <span id="ticketVenueName" class="text-gallery-ink font-medium">한양여자대학교 갤러리홀</span>
+          </div>
+          <div>
+            <span class="text-[10px] uppercase tracking-wider text-gallery-subtle block">Date</span>
+            <span id="ticketDateText" class="text-gallery-ink">2026. 12. 05</span>
+          </div>
+          <div>
+            <span class="text-[10px] uppercase tracking-wider text-gallery-subtle block">Session</span>
+            <span id="ticketSessionText" class="text-gallery-ink">1회차 (10:30)</span>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-dashed border-gallery-hairline flex flex-col items-center space-y-2">
+          <svg class="w-full h-12 text-gallery-ink" viewBox="0 0 240 48" fill="currentColor" aria-hidden="true">
+            <rect x="4" y="4" width="3" height="40" /><rect x="10" y="4" width="1" height="40" />
+            <rect x="15" y="4" width="4" height="40" /><rect x="23" y="4" width="2" height="40" />
+            <rect x="29" y="4" width="1" height="40" /><rect x="34" y="4" width="5" height="40" />
+            <rect x="43" y="4" width="2" height="40" /><rect x="49" y="4" width="3" height="40" />
+            <rect x="56" y="4" width="1" height="40" /><rect x="61" y="4" width="4" height="40" />
+            <rect x="69" y="4" width="2" height="40" /><rect x="75" y="4" width="3" height="40" />
+            <rect x="82" y="4" width="1" height="40" /><rect x="87" y="4" width="5" height="40" />
+            <rect x="96" y="4" width="2" height="40" /><rect x="102" y="4" width="1" height="40" />
+            <rect x="107" y="4" width="4" height="40" /><rect x="115" y="4" width="3" height="40" />
+            <rect x="122" y="4" width="1" height="40" /><rect x="127" y="4" width="2" height="40" />
+            <rect x="133" y="4" width="5" height="40" /><rect x="142" y="4" width="2" height="40" />
+            <rect x="148" y="4" width="3" height="40" /><rect x="155" y="4" width="1" height="40" />
+            <rect x="160" y="4" width="4" height="40" /><rect x="168" y="4" width="2" height="40" />
+            <rect x="174" y="4" width="1" height="40" /><rect x="179" y="4" width="5" height="40" />
+            <rect x="188" y="4" width="2" height="40" /><rect x="194" y="4" width="3" height="40" />
+            <rect x="201" y="4" width="1" height="40" /><rect x="206" y="4" width="4" height="40" />
+            <rect x="214" y="4" width="2" height="40" /><rect x="220" y="4" width="3" height="40" />
+            <rect x="227" y="4" width="1" height="40" /><rect x="232" y="4" width="4" height="40" />
+          </svg>
+          <p id="ticketBarcodeSub" class="font-mono text-[10px] tracking-[0.25em] text-gallery-subtle">
+            DAHEE-BYUN-2026-ADMISSION
+          </p>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-gallery-canvas border-t border-gallery-hairline flex items-center gap-3">
+        <button
+          type="button"
+          onclick="window.print()"
+          class="flex-1 py-2.5 bg-gallery-ink text-white text-xs tracking-wide rounded-sm hover:bg-gallery-accent transition-colors"
+        >
+          티켓 인쇄 / PDF 저장
+        </button>
+        <button
+          type="button"
+          onclick="copyBookingCode()"
+          class="px-4 py-2.5 bg-white border border-gallery-hairline text-xs text-gallery-ink hover:border-gallery-ink rounded-sm transition-colors"
+        >
+          번호 복사
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 3: 내 예매 내역 조회 모달 (My Tickets Modal)
+  ========================================================== -->
+  <div id="myTicketsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-xs" onclick="closeMyTicketsModal(event)">
+    <div class="bg-white border border-gallery-hairline w-full max-w-lg rounded-sm shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
+      <div class="px-6 py-4 border-b border-gallery-hairline flex items-center justify-between">
+        <h3 class="font-serif text-lg text-gallery-ink">발급된 디지털 티켓 목록</h3>
+        <button type="button" onclick="closeMyTicketsModal()" class="text-gallery-muted hover:text-gallery-ink text-sm">✕</button>
+      </div>
+      <div id="myTicketsList" class="p-6 max-h-[65vh] overflow-y-auto space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- 토스트 메시지 -->
+  <div id="toastBanner" class="fixed bottom-6 right-6 z-50 hidden px-5 py-3 bg-gallery-ink text-white text-xs tracking-wide rounded-sm shadow-lg border border-white/10"></div>
+
+  <!-- =========================================================
+       JAVASCRIPT: 로컬 이미지·영상 직결 및 전시/예매 인터랙션
+  ========================================================== -->
+  <script>
+    // macOS 한글 NFD/NFC 인코딩을 모두 포함하는 다중 경로 후보 배열 생성 헬퍼
+    function expandKoreanPaths(paths) {
+      const result = [];
+      paths.forEach(p => {
+        const nfc = p.normalize('NFC');
+        const nfd = p.normalize('NFD');
+        if (!result.includes(nfc)) result.push(nfc);
+        if (!result.includes(nfd)) result.push(nfd);
+      });
+      return result;
+    }
+
+    // 1. 8개 출품작 메타데이터 (실제 로컬 ./assets/ 파일 직결)
+    const ARTWORKS = [
+      {
+        id: 1,
+        no: '01',
+        key: 'joy',
+        titleKo: '기쁨',
+        titleEn: 'Joy',
+        sources: expandKoreanPaths([
+          './assets/기쁨_3.png',
+          './assets/기쁨_2.png',
+          './assets/기쁨.png'
+        ]),
+        mediumKo: '오일 파스텔',
+        mediumEn: 'Oil Pastel',
+        dimensions: '162.2 × 130.3 cm',
+        tone: 'warm',
+        color: '#E89B6C',
+        bgTint: '#FDF5EF',
+        textureNote: '두터운 임파스토 터치와 따뜻한 채도',
+        description: '강변의 풀밭에 앉아 저물어가는 노을과 도시의 실루엣을 바라보는 순간의 충만함을 담았습니다. 겹겹이 쌓아 올린 오일 파스텔의 두터운 붓질은 빛이 수면 위로 부서지는 온기를 촉각적으로 전하며, 마음속에 번지는 벅찬 기쁨의 밀도를 표현합니다.'
+      },
+      {
+        id: 2,
+        no: '02',
+        key: 'flutter',
+        titleKo: '설렘',
+        titleEn: 'Flutter',
+        sources: expandKoreanPaths([
+          './assets/설렘_3.png',
+          './assets/설렘_2.png',
+          './assets/설렘.png'
+        ]),
+        mediumKo: '수채화',
+        mediumEn: 'Watercolor',
+        dimensions: '162.2 × 130.3 cm',
+        tone: 'warm',
+        color: '#F0A8A2',
+        bgTint: '#FEF6F5',
+        textureNote: '맑은 물결의 번짐과 복숭아빛 투명도',
+        description: '맑은 물결 위로 일렁이는 복숭아빛 열매와 물방울의 파동을 투명한 수채화 기법으로 포착했습니다. 물과 안료가 만나 경계 없이 스며드는 우연한 번짐은, 무언가를 기다리며 두근거리는 설렘의 맑고 생동감 넘치는 파동을 닮아 있습니다.'
+      },
+      {
+        id: 3,
+        no: '03',
+        key: 'serenity',
+        titleKo: '평온',
+        titleEn: 'Serenity',
+        sources: expandKoreanPaths([
+          './assets/평온 종이_3.png',
+          './assets/평온 종이_2.png',
+          './assets/평온 종이.png',
+          './assets/평온_3.png',
+          './assets/평온.png'
+        ]),
+        mediumKo: '종이 콜라주',
+        mediumEn: 'Paper Collage',
+        dimensions: '162.2 × 130.3 cm',
+        tone: 'calm',
+        color: '#8EA690',
+        bgTint: '#F4F7F4',
+        textureNote: '겹겹이 쌓인 한지 결의 고요한 층위',
+        description: '잔잔한 호숫가의 벤치와 그 위를 드리운 푸른 나무 그늘을 손으로 찢어 붙인 종이 콜라주로 완성했습니다. 일정한 호흡으로 겹쳐진 종이의 부드러운 단면들은 바쁜 일상의 소음을 잠재우고, 고요히 숨을 고르게 하는 평온의 시간을 건넵니다.'
+      },
+      {
+        id: 4,
+        no: '04',
+        key: 'freedom',
+        titleKo: '자유',
+        titleEn: 'Freedom',
+        sources: expandKoreanPaths([
+          './assets/자유_3.png',
+          './assets/자유_2.png',
+          './assets/자유.png'
+        ]),
+        mediumKo: '한지 콜라주',
+        mediumEn: 'Hanji Collage',
+        dimensions: '162.2 × 130.3 cm',
+        tone: 'calm',
+        color: '#7BAFD9',
+        bgTint: '#F2F7FC',
+        textureNote: '구속의 실을 끊고 펼쳐지는 한지의 부조',
+        description: '한 켠에 엉켜 있던 하얀 실타래의 매듭을 풀어내고 드높은 푸른 하늘을 향해 두 팔을 벌린 해방의 순간을 그렸습니다. 구름처럼 층을 이룬 한지 콜라주의 입체적인 결은 무게를 벗어던진 영혼의 가벼움과 끝없는 확장을 보여줍니다.'
+      },
+      {
+        id: 5,
+        no: '05',
+        key: 'anger',
+        titleKo: '분노',
+        titleEn: 'Anger',
+        sources: expandKoreanPaths([
+          './assets/분노_3.png',
+          './assets/분노_2.png',
+          './assets/분노.png'
+        ]),
+        mediumKo: '한지',
+        mediumEn: 'Hanji',
+        dimensions: '150.0 × 150.0 cm (9 panels)',
+        tone: 'deep',
+        color: '#C84B43',
+        bgTint: '#FBF3F2',
+        textureNote: '9개의 격자 속 구겨지고 찢어진 한지의 파열',
+        description: '아홉 개의 정사각 프레임 속에 놓인 붉은 꽃과 점점 더 거칠게 구겨지고 마침내 찢어져 버린 한지의 변화를 기록했습니다. 안으로 억누르던 감정이 임계점을 넘어 표면을 찢고 붉은 내면을 드러내는 순간의 날카로운 긴장감을 시각화했습니다.'
+      },
+      {
+        id: 6,
+        no: '06',
+        key: 'anxiety',
+        titleKo: '불안',
+        titleEn: 'Anxiety',
+        sources: expandKoreanPaths([
+          './assets/불안_3.png',
+          './assets/불안_2.png',
+          './assets/불안.png'
+        ]),
+        mediumKo: '실 타래',
+        mediumEn: 'Thread',
+        dimensions: '162.2 × 130.3 cm',
+        tone: 'deep',
+        color: '#32465E',
+        bgTint: '#F2F4F7',
+        textureNote: '어두운 가시덤불처럼 얽히고 감긴 푸른 실',
+        description: '끝없이 교차하며 얽힌 푸른 실 타래의 가시덤불 속에서 무릎을 감싸 안은 인물을 통해 불안의 내면을 묘사했습니다. 한 올씩 겹쳐진 실의 촘촘한 궤적은 스스로를 가두는 생각의 미로를 나타내며, 그 너머로 희미하게 비치는 달빛이 여운을 남깁니다.'
+      },
+      {
+        id: 7,
+        no: '07',
+        key: 'sadness',
+        titleKo: '슬픔',
+        titleEn: 'Sadness',
+        sources: expandKoreanPaths([
+          './assets/슬픔_3.png',
+          './assets/슬픔_2.png',
+          './assets/슬픔.png'
+        ]),
+        mediumKo: '수채화',
+        mediumEn: 'Watercolor',
+        dimensions: '162.2 × 130.3 cm',
+        tone: 'deep',
+        color: '#3B7A96',
+        bgTint: '#F1F7F9',
+        textureNote: '차가운 청록 수면 아래 잠긴 숨죽인 파동',
+        description: '차가운 푸른 물결 아래 고요히 잠긴 얼굴과 수면 위로 흩어지는 작은 기포들을 섬세한 수채화로 표현했습니다. 소리 없이 차오르는 물의 깊이는 말로 꺼내지 못한 슬픔의 무게와, 그 안에서 온전히 감정을 통과시키는 고요한 애도를 담고 있습니다.'
+      },
+      {
+        id: 8,
+        no: '08',
+        key: 'melancholy',
+        titleKo: '우울',
+        titleEn: 'Melancholy',
+        sources: expandKoreanPaths([
+          './assets/우울_3.png',
+          './assets/우울_2.png',
+          './assets/우울.png'
+        ]),
+        mediumKo: '종이 콜라주',
+        mediumEn: 'Paper Collage',
+        dimensions: '162.2 × 130.3 cm',
+        tone: 'deep',
+        color: '#1E3246',
+        bgTint: '#F0F2F5',
+        textureNote: '심해의 거친 암벽 질감과 한 줄기 미광',
+        description: '어두운 심해처럼 거칠고 두텁게 중첩된 푸른 종이 질감 속으로 유영하는 작은 존재를 배치했습니다. 겹겹이 가라앉은 종이의 그림자는 깊은 침잠의 시간을 대변하지만, 수면 위에서 내려오는 한 줄기 빛은 어둠 속에서도 사라지지 않는 희망의 단서를 비춥니다.'
+      }
+    ];
+
+    // 2. 전시장 필름 데이터 (실제 로컬 ./assets/ mp4 직결)
+    const FILMS = {
+      1: {
+        sources: expandKoreanPaths([
+          './assets/제목 없는 동영상_2.mp4',
+          './assets/제목 없는 동영상.mp4',
+          './assets/video_2.mp4'
+        ]),
+        fileCaption: './assets/제목 없는 동영상_2.mp4 · Running Time 00:20',
+        tag: 'EXHIBITION SKETCH',
+        duration: '00:20',
+        title: '전시장 오프닝 & 공간 투어',
+        description: '전시장 입구 배너 ‘질감으로 내 감정을 만든다’를 시작으로, 오후의 햇살이 스며드는 화이트 큐브 갤러리 내부와 8점의 작품이 조화롭게 배치된 공간의 호흡을 담은 영상입니다.',
+        narration: '“감정은 눈에 보이지 않지만 저마다의 색과 질감으로 마음에 남습니다. 기쁨과 설렘, 평온과 자유, 분노와 불안, 슬픔까지—서로 다른 순간을 작품에 담았습니다. 당신의 마음에는 어떤 질감이 남아 있나요?”'
+      },
+      2: {
+        sources: expandKoreanPaths([
+          './assets/제목 없는 동영상의 사본.mp4',
+          './assets/video_1.mp4'
+        ]),
+        fileCaption: './assets/제목 없는 동영상의 사본.mp4 · Running Time 00:34',
+        tag: 'DOCENT ARCHIVE',
+        duration: '00:34',
+        title: '감정의 결 도슨트 필름',
+        description: '여덟 가지 감정이 각각 오일 파스텔, 한지, 종이 콜라주, 수채화, 실 타래라는 서로 다른 재료를 만나 피어나는 과정을 작품별 재료 캡션과 함께 소개하는 도슨트 필름입니다.',
+        narration: '“우리는 저마다 다른 감정을 품고 살아갑니다. 때로는 말로 표현할 수 없는 마음들이 있습니다. 실의 얽힘으로, 물방울의 흔적으로 서로 다른 재료에 스며들어—당신의 감정은 어떤 질감으로 남아 있나요?”'
+      }
+    };
+
+    // 상태 변수
+    let currentModalIndex = 0;
+    let selectedSession = '1회차 (10:30)';
+    let ticketCount = 1;
+    let selectedTicketEmotion = ARTWORKS[2]; // 기본: 평온
+    let latestBooking = null;
+
+    // 3. 이미지 자동 순차 폴백 핸들러 (_3.png -> _2.png -> .png 및 NFD 자동 전환)
+    function handleArtworkImgError(imgEl, workIndex) {
+      const art = ARTWORKS[workIndex];
+      if (!art) return;
+      const nextTry = Number(imgEl.dataset.tryIndex || 0) + 1;
+      if (nextTry < art.sources.length) {
+        imgEl.dataset.tryIndex = String(nextTry);
+        imgEl.src = art.sources[nextTry];
+      }
+    }
+
+    // 4. 히어로 섹션 대표작 & 빠른 전환 바 초기화
+    function initHeroSection() {
+      const quickBar = document.getElementById('heroQuickSwitcher');
+      quickBar.innerHTML = ARTWORKS.map((art, idx) => `
+        <button
+          type="button"
+          onclick="setHeroArtwork(${idx})"
+          id="heroQuickBtn-${idx}"
+          class="px-2 py-1 text-[11px] border rounded-sm transition-all ${
+            idx === 2
+              ? 'border-gallery-ink bg-gallery-ink text-white'
+              : 'border-gallery-hairline bg-white text-gallery-muted hover:border-gallery-ink hover:text-gallery-ink'
+          }"
+        >
+          ${art.titleKo}
+        </button>
+      `).join('');
+
+      setHeroArtwork(2); // 기본 대표작: 평온 (평온 종이_3.png)
+    }
+
+    function setHeroArtwork(index) {
+      const art = ARTWORKS[index];
+      const img = document.getElementById('heroMainImg');
+      img.dataset.tryIndex = '0';
+      img.onerror = () => handleArtworkImgError(img, index);
+      img.src = art.sources[0];
+      img.alt = `변다희, ${art.titleKo} (${art.titleEn}), 2026`;
+
+      document.getElementById('heroCaptionText').textContent =
+        `Main Visual — ${art.no}. ${art.titleKo} (${art.titleEn}), ${art.mediumKo}, 2026`;
+
+      ARTWORKS.forEach((_, idx) => {
+        const btn = document.getElementById(`heroQuickBtn-${idx}`);
+        if (!btn) return;
+        btn.className = idx === index
+          ? 'px-2 py-1 text-[11px] border border-gallery-ink bg-gallery-ink text-white rounded-sm transition-all'
+          : 'px-2 py-1 text-[11px] border border-gallery-hairline bg-white text-gallery-muted hover:border-gallery-ink hover:text-gallery-ink rounded-sm transition-all';
+      });
+    }
+
+    // 5. 8개 출품작 그리드 렌더링 (원본 비율 그대로, 잘림 없음)
+    function renderWorksGrid(filterTone = 'ALL') {
+      const grid = document.getElementById('worksGrid');
+      const filtered = filterTone === 'ALL'
+        ? ARTWORKS
+        : ARTWORKS.filter(item => item.tone === filterTone);
+
+      grid.innerHTML = filtered.map((art) => {
+        const originalIdx = ARTWORKS.findIndex(a => a.id === art.id);
+        return `
+          <article
+            onclick="openArtworkModal(${originalIdx})"
+            class="artwork-card group cursor-pointer flex flex-col"
+          >
+            <div class="bg-gallery-canvas p-3.5 sm:p-4 border border-gallery-hairline rounded-sm mb-4">
+              <div class="bg-white p-2 border border-gallery-hairline museum-frame overflow-hidden">
+                <img
+                  src="${art.sources[0]}"
+                  data-try-index="0"
+                  onerror="handleArtworkImgError(this, ${originalIdx})"
+                  alt="${art.titleKo} (${art.titleEn})"
+                  class="w-full h-auto object-contain block group-hover:scale-[1.02] transition-transform duration-700"
+                />
+              </div>
+            </div>
+
+            <div class="space-y-1.5 px-0.5">
+              <div class="flex items-center justify-between text-[11px] text-gallery-subtle">
+                <span class="tracking-[0.18em] uppercase">NO. ${art.no}</span>
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full" style="background-color: ${art.color};"></span>
+                  <span>${art.mediumEn}</span>
+                </span>
+              </div>
+              <h3 class="font-serif text-lg text-gallery-ink group-hover:text-gallery-muted transition-colors">
+                ${art.titleKo} <span class="font-sans text-xs text-gallery-subtle font-normal ml-1">${art.titleEn}</span>
+              </h3>
+              <p class="text-xs text-gallery-muted">${art.mediumKo} · 2026</p>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function filterWorks(tone) {
+      document.querySelectorAll('.work-filter-btn').forEach(btn => {
+        const isActive = btn.dataset.filter === tone;
+        btn.className = isActive
+          ? 'work-filter-btn px-3.5 py-2 text-xs border border-gallery-ink bg-gallery-ink text-white rounded-sm transition-all'
+          : 'work-filter-btn px-3.5 py-2 text-xs border border-gallery-hairline bg-white text-gallery-muted hover:border-gallery-ink rounded-sm transition-all';
+      });
+      renderWorksGrid(tone);
+    }
+
+    // 6. 작품 상세 모달 열기 / 닫기 / 탐색
+    function openArtworkModal(index) {
+      currentModalIndex = index;
+      const art = ARTWORKS[index];
+      const modal = document.getElementById('artworkModal');
+
+      document.getElementById('modalWorkNo').textContent = `NO. ${art.no}`;
+      document.getElementById('modalColorDot').style.backgroundColor = art.color;
+      document.getElementById('modalEmotionEn').textContent = art.titleEn.toUpperCase();
+      document.getElementById('modalWorkTitle').textContent = `${art.titleKo} (${art.titleEn})`;
+      document.getElementById('modalWorkMedium').textContent = `${art.mediumKo} (${art.mediumEn})`;
+      document.getElementById('modalWorkDimensions').textContent = art.dimensions;
+      document.getElementById('modalWorkTexture').textContent = art.textureNote;
+      document.getElementById('modalWorkDescription').textContent = art.description;
+
+      const modalImg = document.getElementById('modalWorkImg');
+      modalImg.dataset.tryIndex = '0';
+      modalImg.onerror = () => handleArtworkImgError(modalImg, index);
+      modalImg.src = art.sources[0];
+      modalImg.alt = `${art.titleKo} (${art.titleEn})`;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeArtworkModal(e) {
+      if (e && e.target !== e.currentTarget) return;
+      const modal = document.getElementById('artworkModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function navigateModalWork(step) {
+      const nextIdx = (currentModalIndex + step + ARTWORKS.length) % ARTWORKS.length;
+      openArtworkModal(nextIdx);
+    }
+
+    // 7. 전시 일정 스위처
+    function setVenueOption(option) {
+      const btnA = document.getElementById('venueBtnA');
+      const btnB = document.getElementById('venueBtnB');
+      const periodEl = document.getElementById('heroPeriodText');
+      const venueEl = document.getElementById('heroVenueText');
+
+      if (option === 'A') {
+        btnA.className = 'px-2.5 py-1 rounded-sm bg-white text-gallery-ink font-medium shadow-xs transition-all';
+        btnB.className = 'px-2.5 py-1 rounded-sm text-gallery-muted hover:text-gallery-ink transition-all';
+        periodEl.textContent = '2026. 12. 01 – 2026. 12. 14';
+        venueEl.textContent = '한양여자대학교 갤러리홀';
+      } else {
+        btnB.className = 'px-2.5 py-1 rounded-sm bg-white text-gallery-ink font-medium shadow-xs transition-all';
+        btnA.className = 'px-2.5 py-1 rounded-sm text-gallery-muted hover:text-gallery-ink transition-all';
+        periodEl.textContent = '2026. 03. 20 – 2026. 05. 31';
+        venueEl.textContent = '서울 예술의전당 한가람미술관 2관';
+      }
+    }
+
+    // 8. 전시장 필름 다중 소스 직결 제어
+    function switchFilm(filmId) {
+      const data = FILMS[filmId];
+      const tab1 = document.getElementById('tabFilm1');
+      const tab2 = document.getElementById('tabFilm2');
+
+      tab1.className = filmId === 1
+        ? 'px-4 py-2 text-xs font-medium tracking-wide rounded-sm bg-white text-gallery-ink shadow-xs transition-all'
+        : 'px-4 py-2 text-xs font-medium tracking-wide rounded-sm text-gallery-muted hover:text-gallery-ink transition-all';
+      tab2.className = filmId === 2
+        ? 'px-4 py-2 text-xs font-medium tracking-wide rounded-sm bg-white text-gallery-ink shadow-xs transition-all'
+        : 'px-4 py-2 text-xs font-medium tracking-wide rounded-sm text-gallery-muted hover:text-gallery-ink transition-all';
+
+      document.getElementById('videoFileCaption').textContent = data.fileCaption;
+      document.getElementById('filmTag').textContent = data.tag;
+      document.getElementById('filmDuration').textContent = data.duration;
+      document.getElementById('filmTitle').textContent = data.title;
+      document.getElementById('filmDescription').textContent = data.description;
+      document.getElementById('filmNarration').textContent = data.narration;
+
+      const video = document.getElementById('exhibitionVideo');
+      video.innerHTML = data.sources
+        .map(src => `<source src="${src}" type="video/mp4" />`)
+        .join('');
+      video.load();
+      video.play().catch(() => {});
+    }
+
+    function toggleVideoMute() {
+      const video = document.getElementById('exhibitionVideo');
+      video.muted = !video.muted;
+      document.getElementById('muteStatusIcon').textContent = video.muted ? '🔇' : '🔊';
+      document.getElementById('muteStatusText').textContent = video.muted ? '사운드 켜기 (Unmute)' : '음소거 (Mute)';
+    }
+
+    // 9. 온라인 예매 및 맞춤형 디지털 티켓 발급
+    function initEmotionPicker() {
+      const picker = document.getElementById('emotionTicketPicker');
+      picker.innerHTML = ARTWORKS.map(art => {
+        const isSelected = art.id === selectedTicketEmotion.id;
+        return `
+          <button
+            type="button"
+            onclick="selectTicketEmotion(${art.id})"
+            class="p-2 border rounded-sm flex flex-col items-center gap-1.5 transition-all ${
+              isSelected
+                ? 'border-gallery-ink bg-gallery-canvas font-medium text-gallery-ink'
+                : 'border-gallery-hairline bg-white text-gallery-muted hover:border-gallery-ink'
+            }"
+          >
+            <span class="w-3.5 h-3.5 rounded-full border border-black/10" style="background-color: ${art.color};"></span>
+            <span class="text-[11px]">${art.titleKo}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectTicketEmotion(id) {
+      selectedTicketEmotion = ARTWORKS.find(a => a.id === id) || ARTWORKS[2];
+      document.getElementById('selectedEmotionHint').textContent =
+        `선택됨: ${selectedTicketEmotion.titleKo} (${selectedTicketEmotion.mediumKo})`;
+      initEmotionPicker();
+    }
+
+    function selectSession(btn) {
+      selectedSession = btn.dataset.session;
+      document.querySelectorAll('.session-btn').forEach(el => {
+        const active = el === btn;
+        el.className = active
+          ? 'session-btn active px-3 py-3 text-xs border border-gallery-ink bg-gallery-ink text-white rounded-sm text-center transition-all'
+          : 'session-btn px-3 py-3 text-xs border border-gallery-hairline bg-white text-gallery-ink hover:border-gallery-ink rounded-sm text-center transition-all';
+        const sub = el.querySelector('span:last-child');
+        if (sub) {
+          sub.className = active ? 'text-[11px] opacity-80' : 'text-[11px] text-gallery-muted';
+        }
+      });
+    }
+
+    function adjustTicketCount(delta) {
+      ticketCount = Math.min(4, Math.max(1, ticketCount + delta));
+      document.getElementById('ticketCountDisplay').textContent = `${ticketCount}매`;
+    }
+
+    function syncDateRangeWithVenue() {
+      const venue = document.getElementById('resVenue').value;
+      const dateInput = document.getElementById('resDate');
+      dateInput.value = venue.includes('한양여자대학교') ? '2026-12-05' : '2026-04-11';
+    }
+
+    function handleReservationSubmit(e) {
+      e.preventDefault();
+      const venue = document.getElementById('resVenue').value;
+      const dateRaw = document.getElementById('resDate').value;
+      const name = document.getElementById('resName').value.trim();
+      const contact = document.getElementById('resContact').value.trim();
+      if (!name || !contact || !dateRaw) return;
+
+      const randomNum = Math.floor(1000 + Math.random() * 9000);
+      const bookingId = `EM-2026-${randomNum}`;
+      const formattedDate = dateRaw.replace(/-/g, '. ');
+
+      const booking = {
+        bookingId,
+        venue,
+        date: formattedDate,
+        session: selectedSession,
+        count: ticketCount,
+        name,
+        contact,
+        emotion: selectedTicketEmotion
+      };
+
+      latestBooking = booking;
+      saveBookingToStorage(booking);
+      displayTicketModal(booking);
+      showToast(`예매가 완료되었습니다. (${bookingId})`);
+    }
+
+    function displayTicketModal(booking) {
+      document.getElementById('ticketBookingId').textContent = booking.bookingId;
+      document.getElementById('ticketVisitorName').textContent = `${booking.name} (${booking.count}매)`;
+      document.getElementById('ticketVenueName').textContent = booking.venue;
+      document.getElementById('ticketDateText').textContent = booking.date;
+      document.getElementById('ticketSessionText').textContent = booking.session;
+      document.getElementById('ticketBarcodeSub').textContent = `${booking.bookingId}-${booking.emotion.titleEn.toUpperCase()}`;
+
+      const badge = document.getElementById('ticketEmotionBadge');
+      badge.textContent = `${booking.emotion.titleKo} · ${booking.emotion.titleEn}`;
+      badge.style.backgroundColor = booking.emotion.bgTint;
+      badge.style.borderColor = booking.emotion.color;
+      badge.style.color = '#181818';
+
+      document.getElementById('ticketColorBanner').style.backgroundColor = booking.emotion.color;
+
+      const modal = document.getElementById('ticketModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeTicketModal(e) {
+      if (e && e.target !== e.currentTarget) return;
+      const modal = document.getElementById('ticketModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function copyBookingCode() {
+      if (!latestBooking) return;
+      const text = `[감정의 결 전시 예매] 예매번호: ${latestBooking.bookingId} / ${latestBooking.venue} / ${latestBooking.date} ${latestBooking.session}`;
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast('예매 정보가 클립보드에 복사되었습니다.');
+    }
+
+    function getSavedBookings() {
+      try {
+        return JSON.parse(localStorage.getItem('emotion_exhibition_tickets') || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function saveBookingToStorage(booking) {
+      const list = getSavedBookings();
+      list.unshift(booking);
+      localStorage.setItem('emotion_exhibition_tickets', JSON.stringify(list));
+      updateTicketBadge();
+    }
+
+    function updateTicketBadge() {
+      document.getElementById('savedTicketBadge').textContent = getSavedBookings().length;
+    }
+
+    function openMyTicketsModal() {
+      const list = getSavedBookings();
+      const container = document.getElementById('myTicketsList');
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="py-10 text-center space-y-3">
+            <p class="text-sm text-gallery-muted">아직 발급된 디지털 입장권이 없습니다.</p>
+            <button type="button" onclick="closeMyTicketsModal(); location.href='#reservation';" class="px-4 py-2 bg-gallery-ink text-white text-xs rounded-sm">
+              지금 전시 예매하기
+            </button>
+          </div>
+        `;
+      } else {
+        container.innerHTML = list.map((b, idx) => `
+          <div class="p-4 border border-gallery-hairline rounded-sm bg-gallery-canvas/50 flex items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full" style="background-color: ${b.emotion.color};"></span>
+                <span class="font-mono text-xs font-semibold text-gallery-ink">${b.bookingId}</span>
+                <span class="text-[11px] text-gallery-muted">(${b.emotion.titleKo} 에디션)</span>
+              </div>
+              <p class="text-xs text-gallery-ink">${b.venue}</p>
+              <p class="text-[11px] text-gallery-muted">${b.date} · ${b.session} · ${b.name} (${b.count}매)</p>
+            </div>
+            <button
+              type="button"
+              onclick="viewSavedTicket(${idx})"
+              class="px-3 py-1.5 bg-white border border-gallery-hairline text-xs text-gallery-ink hover:border-gallery-ink rounded-sm shrink-0"
+            >
+              티켓 보기
+            </button>
+          </div>
+        `).join('');
+      }
+
+      const modal = document.getElementById('myTicketsModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function viewSavedTicket(idx) {
+      const list = getSavedBookings();
+      if (list[idx]) {
+        closeMyTicketsModal();
+        latestBooking = list[idx];
+        displayTicketModal(list[idx]);
+      }
+    }
+
+    function closeMyTicketsModal(e) {
+      if (e && e.target !== e.currentTarget) return;
+      const modal = document.getElementById('myTicketsModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // 10. 방명록
+    const DEFAULT_GUESTBOOK = [
+      {
+        name: '이서연',
+        emotion: '평온',
+        message: '종이 콜라주로 겹겹이 쌓인 나무와 호수 벤치를 보며 한참 동안 마음이 고요해졌습니다.',
+        date: '2026. 12. 01'
+      },
+      {
+        name: '박지훈',
+        emotion: '분노',
+        message: '아홉 칸의 격자 속에서 점점 구겨지다 마침내 찢어진 한지의 질감이 감정의 폭발을 너무 생생하게 보여주네요.',
+        date: '2026. 12. 01'
+      },
+      {
+        name: '김하늘',
+        emotion: '자유',
+        message: '하얀 실타래를 끊고 푸른 하늘로 솟구치는 한지 부조 앞에서 해방감을 느꼈습니다. 멋진 전시 감사합니다.',
+        date: '2026. 12. 01'
+      },
+      {
+        name: '정민수',
+        emotion: '기쁨',
+        message: '오일 파스텔의 두터운 터치에서 전해지는 노을빛 온기가 오래도록 기억에 남을 것 같습니다.',
+        date: '2026. 12. 01'
+      }
+    ];
+
+    function getGuestbookEntries() {
+      try {
+        const stored = localStorage.getItem('emotion_exhibition_guestbook');
+        return stored ? JSON.parse(stored) : DEFAULT_GUESTBOOK;
+      } catch {
+        return DEFAULT_GUESTBOOK;
+      }
+    }
+
+    function renderGuestbook() {
+      const entries = getGuestbookEntries();
+      const container = document.getElementById('guestbookList');
+      container.innerHTML = entries.map(entry => {
+        const art = ARTWORKS.find(a => a.titleKo === entry.emotion) || ARTWORKS[2];
+        return `
+          <div class="p-5 border border-gallery-hairline rounded-sm bg-white flex flex-col justify-between space-y-3">
+            <p class="font-serif text-sm text-gallery-ink leading-relaxed">“${entry.message}”</p>
+            <div class="flex items-center justify-between text-xs text-gallery-muted pt-2 border-t border-gallery-hairline/70">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full" style="background-color: ${art.color};"></span>
+                <span class="font-medium text-gallery-ink">${entry.name}</span>
+                <span class="text-[11px] text-gallery-subtle">· ${entry.emotion}</span>
+              </div>
+              <span class="text-[11px] text-gallery-subtle">${entry.date}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function handleGuestbookSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('gbName').value.trim();
+      const emotion = document.getElementById('gbEmotion').value;
+      const message = document.getElementById('gbMessage').value.trim();
+      if (!name || !message) return;
+
+      const entries = getGuestbookEntries();
+      entries.unshift({ name, emotion, message, date: '2026. 12. 01' });
+      localStorage.setItem('emotion_exhibition_guestbook', JSON.stringify(entries));
+      document.getElementById('gbMessage').value = '';
+      renderGuestbook();
+      showToast('소중한 감상 기록이 방명록에 등록되었습니다.');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastBanner');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3200);
+    }
+
+    function initScrollReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const artModalOpen = !document.getElementById('artworkModal').classList.contains('hidden');
+      if (artModalOpen) {
+        if (e.key === 'Escape') closeArtworkModal();
+        if (e.key === 'ArrowLeft') navigateModalWork(-1);
+        if (e.key === 'ArrowRight') navigateModalWork(1);
+      }
+      if (e.key === 'Escape') {
+        closeTicketModal();
+        closeMyTicketsModal();
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initHeroSection();
+      renderWorksGrid('ALL');
+      switchFilm(1);
+      initEmotionPicker();
+      renderGuestbook();
+      updateTicketBadge();
+      initScrollReveal();
+    });
+  </script>
+</body>
+</html>
